@@ -43,7 +43,8 @@
   (отдельный Space, меню и Dock скрыты; `scripts/aerospace-native-fullscreen.sh`: включает или
   выключает по состоянию окна, залипшее расклеивает, плавающее окно после выхода остаётся
   плавающим), `X` расклеить залипшее окно
-  (`scripts/aerospace-unstick.sh`), `Q` закрыть текущее окно,
+  (`scripts/aerospace-unstick.sh`), `S` собрать раскладку воркспейса `S`
+  (`scripts/aerospace-layout-s.sh`, см. ниже), `Q` закрыть текущее окно,
   `Esc` перечитать конфиг). **Зазоры в fullscreen** отдельно не
   настраиваются: либо `fullscreen` (внешние зазоры сохраняются, их размер задают `gaps.outer.*`),
   либо `fullscreen --no-outer-gaps` (внешних зазоров нет); внутренних зазоров у одного окна нет.
@@ -104,6 +105,31 @@
 - **macOS:** включить «Displays have separate Spaces» (Mission Control).
 - **Проверка:** `aerospace list-workspaces --monitor all --visible`,
   `aerospace list-windows --all --format '%{workspace} | %{app-name} | %{window-title}'`.
+
+## Раскладка воркспейса S
+
+`scripts/aerospace-layout-s.sh` (сервисный режим, `S`) расставляет окна воркспейса `S`:
+Gmail сверху слева, Slack под ним, Google Calendar справа на всю высоту.
+
+```
+┌───────────────┬──────┐
+│ Mail          │      │
+├───────────────┤ Cal  │
+│ Slack         │      │
+└───────────────┴──────┘
+```
+
+- Окна берутся по app-id (Gmail и Google Calendar — приложения Chrome со своими id); если
+  на воркспейсе нет одного из трёх, скрипт выходит с ошибкой. Лишние окна остаются в корне правее Calendar.
+- Идемпотентен: каждый запуск собирает дерево заново. Порядок: `flatten-workspace-tree`, окна
+  уносятся на свободный воркспейс (`3`, иначе `2`) и возвращаются по одному в порядке Mail, Slack,
+  Calendar (прямые `move left/right` на краю ряда плодили вложенные контейнеры), затем
+  `join-with right` для Mail и Slack, `balance-sizes` и `resize` на дельту.
+- Размеры: `CAL_W_PCT=22` (ширина Calendar, % экрана), `MAIL_H_PCT=25` (высота Mail, % колонки);
+  размер экрана берётся через `osascript`.
+- `split` не использовать: при `enable-normalization-flatten-containers` он ломает конфиг.
+- Известно: Mail выходит выше расчётных 25% (около 375 px вместо 264), вероятно из-за минимальной
+  высоты окна приложения Chrome.
 
 ## Шпаргалка
 

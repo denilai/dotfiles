@@ -127,6 +127,7 @@ gaps.outer.right =      8
     e = ['fullscreen --no-outer-gaps', 'mode main']              # вплотную ко всей видимой области (меню и Dock остаются)
     n = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-native-fullscreen.sh', 'mode main']  # нативный fullscreen macOS (отдельный Space): вкл/выкл по состоянию окна, залипшее расклеивает
     x = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-unstick.sh', 'mode main']  # расклеить окно, залипшее в macos_native_fullscreen
+    s = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-s.sh', 'mode main']  # раскладка воркспейса S: Mail, Slack, Calendar
     q = ['close', 'mode main']
     esc = ['reload-config', 'mode main']
 
