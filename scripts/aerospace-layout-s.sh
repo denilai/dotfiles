@@ -21,8 +21,8 @@ WS=S
 MAIL_ID='com.google.Chrome.app.fmgjjmmmlfnkbppncabfkddbjimcfncm'      # Gmail
 SLACK_ID='com.tinyspeck.slackmacgap'
 CAL_ID='com.google.Chrome.app.kjbdgfilnfhdoflbpgamdcdgpehopbep'
-CAL_W_PCT=22    # ширина Calendar, % экрана
-MAIL_H_PCT=25   # высота Mail, % высоты колонки
+CAL_W_PCT=${CAL_W_PCT:-31}    # ширина Calendar, % экрана (минимум окна Chrome-приложения 500 px)
+MAIL_H_PCT=${MAIL_H_PCT:-36}   # высота Mail, % высоты колонки (минимум окна Mail около 375 px)
 
 win() { "$AS" list-windows --workspace "$WS" --app-bundle-id "$1" --format '%{window-id}' | head -n1; }
 mail=$(win "$MAIL_ID"); slack=$(win "$SLACK_ID"); cal=$(win "$CAL_ID")
@@ -44,7 +44,9 @@ for w in "$mail" "$slack" "$cal"; do "$AS" move-node-to-workspace --window-id "$
 "$AS" join-with right
 # 4. размеры: сначала поровну, затем сдвиг на нужную дельту
 "$AS" balance-sizes --workspace "$WS"
-read -r _ _ W H < <(osascript -e 'tell application "Finder" to get bounds of window of desktop' | tr -d ',')
+# размер экрана, на котором лежит воркспейс (не главного): индекс NSScreen из AeroSpace
+scr=$("$AS" list-windows --workspace "$WS" --app-bundle-id "$MAIL_ID" --format '%{monitor-appkit-nsscreen-screens-id}')
+read -r W H < <(osascript -l JavaScript -e "ObjC.import('Cocoa'); var f=\$.NSScreen.screens.objectAtIndex($scr-1).visibleFrame; Math.round(f.size.width)+' '+Math.round(f.size.height)")
 "$AS" resize --window-id "$cal"  width  "-$(( W / 2 - W * CAL_W_PCT / 100 ))"
 "$AS" resize --window-id "$mail" height "-$(( H / 2 * (50 - MAIL_H_PCT) / 50 ))"
 "$AS" focus --window-id "$slack"
