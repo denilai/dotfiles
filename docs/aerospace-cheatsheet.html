@@ -64,6 +64,8 @@
     <div class="a">Finder · Настройки · Мониторинг системы</div></div>
   <div class="box"><span class="t"><b class="k">S</b>Связь</span>
     <div class="a">Slack · Calendar · Gmail · Google Calendar · Meet</div></div>
+  <div class="box adhoc"><span class="t"><b class="k">C</b>Вайбкодинг</span>
+    <div class="a">свои проекты (coding); окна переношу вручную</div></div>
   <div class="box adhoc"><span class="t"><b class="k">1</b><b class="k">2</b><b class="k">3</b>Разовое</span>
     <div class="a">пустые, для временных задач</div></div>
 </div>
@@ -73,7 +75,7 @@
 <h2>Основное</h2>
 <table>
   <tr><td>Фокус на соседнее окно</td><td><kbd>Hyper</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> (← ↓ ↑ →)</td></tr>
-  <tr><td>Перейти на воркспейс</td><td><kbd>Hyper</kbd> + <kbd>T B P D F S E 1 2 3</kbd></td></tr>
+  <tr><td>Перейти на воркспейс</td><td><kbd>Hyper</kbd> + <kbd>T B P D F S E C 1 2 3</kbd></td></tr>
   <tr><td>Вернуться на прошлый</td><td><kbd>Hyper</kbd> <kbd>Tab</kbd></td></tr>
   <tr><td>Тайлы (гориз. ↔ верт.)</td><td><kbd>Hyper</kbd> <kbd>V</kbd></td></tr>
   <tr><td>Аккордеон (стопка)</td><td><kbd>Hyper</kbd> <kbd>A</kbd></td></tr>
@@ -106,7 +108,7 @@
 <table class="keys">
   <tr class="mode"><td colspan="2"><kbd>Hyper</kbd> <kbd>M</kbd> перенос окна</td></tr>
   <tr><td><kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>двигать окно среди соседних, в том числе между контейнерами</td></tr>
-  <tr><td><kbd>T</kbd> <kbd>B</kbd> <kbd>P</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>отправить на воркспейс и выйти из режима</td></tr>
+  <tr><td><kbd>T</kbd> <kbd>B</kbd> <kbd>P</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>C</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>отправить на воркспейс и выйти из режима</td></tr>
   <tr><td><kbd>Esc</kbd> / <kbd>Enter</kbd></td><td>выход</td></tr>
   <tr class="mode"><td colspan="2"><kbd>Hyper</kbd> <kbd>R</kbd> размер</td></tr>
   <tr><td><kbd>H</kbd></td><td>ширина −</td></tr>
@@ -130,6 +132,15 @@
   <tr><td><kbd>S</kbd></td><td>собрать раскладку воркспейса S: Mail, Slack, Calendar</td></tr>
   <tr><td><kbd>Q</kbd></td><td><span class="warn">закрыть текущее окно</span></td></tr>
   <tr><td><kbd>Esc</kbd></td><td>перечитать конфиг</td></tr>
+</table>
+
+<h2>Несколько мониторов</h2>
+<table>
+  <tr><td>Окно на другой монитор</td><td>терминал: <code>aerospace move-node-to-monitor next</code>; мышью: окно попадает в воркспейс, видимый на том мониторе. Биндинга нет</td></tr>
+  <tr><td>Воркспейс на другой монитор</td><td>терминал: <code>aerospace move-workspace-to-monitor --workspace C next</code>. Биндинга нет</td></tr>
+  <tr><td>Поменять окна местами</td><td>терминал: <code>aerospace swap left|right|up|down</code>. Биндинга нет; <kbd>Hyper</kbd> <kbd>M</kbd>, <kbd>H J K L</kbd> двигает окно и тоже меняет с соседом</td></tr>
+  <tr><td>Закрепить воркспейс за монитором</td><td><code>[workspace-to-monitor-force-assignment]</code> в конфиге; сейчас <b>S</b> на встроенном экране</td></tr>
+  <tr><td>Где что сейчас</td><td><code>aerospace list-workspaces --monitor all --visible</code></td></tr>
 </table>
 
 <h2>Раскладка: одно окно слева, два справа</h2>

@@ -20,7 +20,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = true
 
 # Воркспейсы по ролям (буква = роль), 1–3 для разового.
-persistent-workspaces = ["T", "B", "P", "D", "F", "S", "E", "1", "2", "3"]
+persistent-workspaces = ["T", "B", "P", "D", "F", "S", "E", "C", "1", "2", "3"]
 
 on-mode-changed = []
 focus-follows-mouse.enabled = false
@@ -32,6 +32,11 @@ gaps.outer.left =       8
 gaps.outer.bottom =     8
 gaps.outer.top =        8
 gaps.outer.right =      8
+
+# Привязка воркспейсов к мониторам: S всегда на встроенном (маленьком) экране.
+# Если монитора нет, воркспейс уезжает на оставшийся. Остальные — туда, где их открыли.
+[workspace-to-monitor-force-assignment]
+    S = ['built-in', 'main']
 
 # Модификатор — Hyper = ctrl-alt-shift-cmd (удержание правого Del thumb или левого Enter thumb на Corne).
 # Привязок на Alt нет: они перехватывают символы Option и срабатывают от home-row Alt на Corne.
@@ -49,8 +54,9 @@ gaps.outer.right =      8
     ctrl-alt-shift-cmd-p = 'workspace P'
     ctrl-alt-shift-cmd-d = 'workspace D'
     ctrl-alt-shift-cmd-f = 'workspace F'
-    ctrl-alt-shift-cmd-s = 'workspace S'
+    ctrl-alt-shift-cmd-s = ['workspace S', 'exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-double-s.sh']  # Hyper+S, второй Hyper+S быстрее 0.5 с — раскладка S
     ctrl-alt-shift-cmd-e = 'workspace E'
+    ctrl-alt-shift-cmd-c = 'workspace C'   # C = coding: вайбкодинг, свои проекты (V занята раскладкой)
     ctrl-alt-shift-cmd-1 = 'workspace 1'
     ctrl-alt-shift-cmd-2 = 'workspace 2'
     ctrl-alt-shift-cmd-3 = 'workspace 3'
@@ -94,6 +100,7 @@ gaps.outer.right =      8
     f = ['move-node-to-workspace F', 'mode main']
     s = ['move-node-to-workspace S', 'mode main']
     e = ['move-node-to-workspace E', 'mode main']
+    c = ['move-node-to-workspace C', 'mode main']
     1 = ['move-node-to-workspace 1', 'mode main']
     2 = ['move-node-to-workspace 2', 'mode main']
     3 = ['move-node-to-workspace 3', 'mode main']
