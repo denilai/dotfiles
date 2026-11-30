@@ -54,7 +54,8 @@ gaps.outer.right =      8
     ctrl-alt-shift-cmd-p = 'workspace P'
     ctrl-alt-shift-cmd-d = 'workspace D'
     ctrl-alt-shift-cmd-f = 'workspace F'
-    ctrl-alt-shift-cmd-s = ['workspace S', 'exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-double-s.sh']  # Hyper+S, второй Hyper+S быстрее 0.5 с — раскладка S
+    ctrl-alt-shift-cmd-s = 'workspace S'
+    ctrl-alt-shift-cmd-f20 = 'exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-s.sh'   # Corne: Hyper+S, второй тап быстро (tap dance) — раскладка S
     ctrl-alt-shift-cmd-e = 'workspace E'
     ctrl-alt-shift-cmd-c = 'workspace C'   # C = coding: вайбкодинг, свои проекты (V занята раскладкой)
     ctrl-alt-shift-cmd-1 = 'workspace 1'
