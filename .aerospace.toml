@@ -68,7 +68,7 @@ gaps.outer.right =      8
     ctrl-alt-shift-cmd-v = 'layout tiles horizontal vertical'
     ctrl-alt-shift-cmd-a = 'layout accordion horizontal vertical'
     ctrl-alt-shift-cmd-g = 'layout floating tiling'
-    ctrl-alt-shift-cmd-enter = 'fullscreen'   # окно на весь воркспейс, внешние зазоры (gaps.outer) сохраняются
+    ctrl-alt-shift-cmd-enter = 'exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-native-fullscreen.sh'   # нативный fullscreen macOS: вкл/выкл, дерево и размеры окон воркспейса возвращаются
     ctrl-alt-shift-cmd-equal = 'balance-sizes'
 
     # режимы
@@ -81,7 +81,7 @@ gaps.outer.right =      8
     # приложениях перехватываются.
     ctrl-left = 'workspace --wrap-around prev'
     ctrl-right = 'workspace --wrap-around next'
-    ctrl-up = 'fullscreen'
+    ctrl-up = 'exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-native-fullscreen.sh'   # то же, что Hyper+Enter
     ctrl-down = 'layout floating tiling'
 
     # шпаргалка: комбо двух крайних sticky Shift на Corne шлёт F20
