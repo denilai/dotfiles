@@ -15,8 +15,9 @@
 - Документация по конфигу — `docs/<имя>.md`, строка в таблице `README.md`.
   `README.md` и `docs/` описывают только текущее состояние; планы и замечания —
   в `TODO.md`.
-- Скилы и описания для работы с конфигами будут храниться здесь же (см. `TODO.md`).
-  Пока скил `aerospace` лежит в `~/.claude/skills/aerospace/`.
+- Скилы Claude Code (в том числе `aerospace`) живут не здесь, а в репозитории
+  `~/repos/personal/agent-skills` (GitHub `denilai/agent-skills`); `~/.claude/skills` —
+  симлинк на него. Правила работы с ним — скил `skills-repo`.
 
 ## Порядок работы
 
@@ -44,7 +45,7 @@
 совпадать с конфигом.
 
 Конфиг `.aerospace.toml`, документ `docs/aerospace.md`, правила и подводные камни —
-скил `aerospace` (`~/.claude/skills/aerospace/SKILL.md`), раскладка клавиатуры —
+скил `aerospace` (`~/repos/personal/agent-skills/aerospace/SKILL.md`), раскладка клавиатуры —
 `~/repos/personal/corne-keyboard-layout`. После правки конфига:
 `aerospace reload-config`, затем `aerospace list-modes` и
 `aerospace list-windows --all`.
