@@ -20,9 +20,9 @@
 
 ## Состояние конфига
 
-- **Воркспейсы по ролям:** `T` терминал и редактор (Terminal, VS Code, Fork, Docker Desktop,
+- **Воркспейсы по ролям:** `T` терминал и инструменты (Terminal, Orca, Fork, Docker Desktop,
   Notes, TextEdit), `B` браузер (Chrome, OpenVPN Connect, Iru Self Service), `P` Personal
-  (Vivaldi, Bitwarden, Lens), `D` Obsidian и чат-приложение, `C` вайбкодинг (свои проекты; буква C = coding, V занята раскладкой, окна переносятся вручную), `E` дом и развлечения (VLC, Photos,
+  (VS Code, Vivaldi, Bitwarden, Lens), `D` Obsidian и чат-приложение, `C` вайбкодинг (свои проекты; буква C = coding, V занята раскладкой, окна переносятся вручную), `E` дом и развлечения (VLC, Photos,
   Home, iPhone Mirroring; буква E, потому что H занята фокусом влево), `F` системные
   окна (Finder, System Settings, Activity Monitor; плавающие), `S` Slack, Calendar, Gmail,
   Google Calendar, Google Meet (три последних — приложения Chrome со своими id); `1 2 3` для
@@ -30,7 +30,7 @@
   в момент появления окна.
 - **Модификатор — Hyper** (`ctrl-alt-shift-cmd`, удержание правого Del thumb или левого
   Enter thumb на Corne: буквы любой половины нажимаются с Hyper противоположной руки):
-  `H J K L` фокус, буква роли (`T B P D F S E C 1 2 3`) — воркспейс, `S S` (двойной тап `S` под Hyper, tap dance в прошивке шлёт Hyper+F20) — раскладка воркспейса `S`, `Tab` — прошлый
+  `H J K L` фокус, буква роли (`T B P D F S E C 1 2 3`) — воркспейс, `S S` (двойной тап `S` под Hyper, tap dance в прошивке шлёт Hyper+F20) — раскладка воркспейса `S` (на встроенной клавиатуре Mac — `Hyper+Z`), `Tab` — прошлый
   воркспейс, `V` `A` `G` — тайлы, аккордеон, плавающее (не `/` `,` `.`: macOS забирает ⌃⌥⇧⌘ с этими
   клавишами раньше AeroSpace, Karabiner-EventViewer их видит, а AeroSpace нет), `Enter` — на весь воркспейс (`fullscreen`:
   внешние зазоры `gaps.outer` сохраняются, с одним окном размер почти не меняется, с несколькими
@@ -56,8 +56,10 @@
   Control, Application windows) отключены: `scripts/macos-spaces-shortcuts.sh off`, вернуть
   `... on` (копия настроек в `~/.local/state/dotfiles/`). Пока они включены, macOS обрабатывает
   ⌃←/→/↑/↓ раньше AeroSpace, и привязки `ctrl-left/right/up/down` не срабатывают.
+- **Hyper на встроенной клавиатуре Mac:** правило Karabiner «Built-in keyboard: Cmd + §» — нажать ⌘+§ (клавиша слева от 1), затем любую клавишу: уйдёт Hyper+клавиша
+  (действует на одну клавишу, 3 с, Esc отменяет). Встроенная клавиатура должна быть включена в Karabiner (`devices` → `ignore: false`).
 - **Шпаргалка по F20:** привязка `f20` запускает `scripts/aerospace-cheatsheet.sh toggle`;
-  F20 шлёт комбо двух крайних sticky Shift третьего ряда Corne.
+  F20 шлёт комбо двух крайних sticky Shift третьего ряда Corne; на встроенной клавиатуре Mac то же делает `Hyper+I`.
 - Зазоры 8 px, `start-at-login = true`, `auto-reload-config = true`.
 - **Действия с окном** (закрыть, спрятать, перенести, размер, fullscreen, плавающее и все дубли
   сочетаний) собраны в шпаргалке, блок «Окно: закрыть, свернуть, перенести». Закрытие через AeroSpace

@@ -56,6 +56,7 @@ gaps.outer.right =      8
     ctrl-alt-shift-cmd-f = 'workspace F'
     ctrl-alt-shift-cmd-s = 'workspace S'
     ctrl-alt-shift-cmd-f20 = 'exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-s.sh'   # Corne: Hyper+S, второй тап быстро (tap dance) — раскладка S
+    ctrl-alt-shift-cmd-z = 'exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-s.sh'   # встроенная клавиатура Mac: то же, что Hyper+S, S (⌘+§ даёт Hyper на следующую клавишу)
     ctrl-alt-shift-cmd-e = 'workspace E'
     ctrl-alt-shift-cmd-c = 'workspace C'   # C = coding: вайбкодинг, свои проекты (V занята раскладкой)
     ctrl-alt-shift-cmd-1 = 'workspace 1'
@@ -86,6 +87,7 @@ gaps.outer.right =      8
 
     # шпаргалка: комбо двух крайних sticky Shift на Corne шлёт F20
     f20 = 'exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-cheatsheet.sh toggle'
+    ctrl-alt-shift-cmd-i = 'exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-cheatsheet.sh toggle'   # встроенная клавиатура Mac: то же, что F20
 
 
 # Режим переноса окна: Hyper+M. Esc или Enter — выход.
@@ -158,6 +160,10 @@ run = 'move-node-to-workspace T'
 
 [[on-window-detected]]
 if.app-id = 'com.microsoft.VSCode'
+run = 'move-node-to-workspace P'
+
+[[on-window-detected]]
+if.app-id = 'com.stablyai.orca'
 run = 'move-node-to-workspace T'
 
 [[on-window-detected]]
