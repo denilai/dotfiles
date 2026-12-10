@@ -18,6 +18,7 @@
 # после `off` дерево собирается заново: плоский ряд, порядок как был, подряд идущие окна во
 # вложенном контейнере снова склеиваются через join-with. Размеры окон запоминаются через
 # Accessibility (aerospace-geom.py) и подгоняются resize после сборки. Если набор окон воркспейса за это время изменился, дерево не трогается.
+# Воркспейс S после выхода собирается заново aerospace-layout-s.sh, а не по снимку.
 # Запускается из сервисного режима AeroSpace (Hyper+;, затем N).
 set -euo pipefail
 
@@ -62,6 +63,14 @@ restore_tree() {
     [ -f "$tree_saved" ] || return 0
     local ws root ids cur tmp w l g first dir=right
     read -r ws root < "$tree_saved"
+    # воркспейс S собирает свой скрипт по заданным размерам: Gmail и Calendar — окна Chrome-приложений,
+    # Accessibility отдаёт для них одинаковый размер, снимок размеров врёт и дерево собралось бы неверно
+    if [ "$ws" = S ] && [ -x "$DIR/aerospace-layout-s.sh" ]; then
+        rm -f "$tree_saved" "$geom_saved"
+        "$DIR/aerospace-layout-s.sh" || true
+        echo "воркспейс S собран заново скриптом раскладки"
+        return 0
+    fi
     ids=$(tail -n +2 "$tree_saved" | awk '{print $1}')
     # без вложенности восстанавливать нечего
     tail -n +2 "$tree_saved" | awk -v r="$root" '$2!=r {n++} END {exit n?0:1}' || { restore_sizes "$ws"; rm -f "$tree_saved"; return 0; }
