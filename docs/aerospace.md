@@ -72,6 +72,7 @@
   | Сочетания ⌃←/→ (Spaces), ⌃↑ (Mission Control), ⌃↓ (App Exposé) | выключены | `scripts/macos-spaces-shortcuts.sh off` |
   | Встроенный тайлинг: перетаскивание к краям и к строке меню, тайлинг с ⌥ | выключен | `scripts/macos-window-tiling.sh off` |
   | Двойной клик по заголовку окна (Zoom/Fill) | ничего не делает (`None`) | тот же `scripts/macos-window-tiling.sh off` |
+  | Dock | слева, иконки 35, без автоскрытия и увеличения; лежит только на главном мониторе (рабочая область 2505×1410 при x=55), на встроенном экране его нет | `scripts/macos-dock.sh apply` |
   | Mission Control: окна сгруппированы по приложениям | включено | `defaults write com.apple.dock expose-group-apps -bool true && killall Dock` |
   | Spaces не переставляются по использованию (`mru-spaces`) | выключено | `defaults write com.apple.dock mru-spaces -bool false && killall Dock` |
 
