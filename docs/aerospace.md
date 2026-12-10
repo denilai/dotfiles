@@ -23,14 +23,14 @@
 - **Воркспейсы по ролям:** `T` терминал и инструменты (Terminal, Orca, Fork, Docker Desktop,
   Notes, TextEdit), `B` браузер (Chrome, Iru Self Service), `P` Personal
   (VS Code, Vivaldi, Bitwarden — плавающий, Lens), `D` Obsidian, Granola, Excel, draw.io (плавающий) и чат-приложение, `C` вайбкодинг (свои проекты; буква C = coding, V занята раскладкой, окна переносятся вручную), `E` дом и развлечения (VLC, Photos,
-  Home, iPhone Mirroring; буква E, потому что H занята фокусом влево), `F` системные
+  Home, iPhone Mirroring; буква E, потому что H занята фокусом влево), `U` утилиты и системные
   окна и сервисные приложения (Finder, System Settings, Activity Monitor, OpenVPN Connect, 1Password, KeePassXC, Yubico Authenticator, balenaEtcher; плавающие), `S` Slack, Calendar, Gmail, Zoom (плавающий),
   Google Calendar, Google Meet (три последних — приложения Chrome со своими id); `1 2 3` для
   разового. Приложения попадают на свой воркспейс правилами `[[on-window-detected]]`
   в момент появления окна.
 - **Модификатор — Hyper** (`ctrl-alt-shift-cmd`, удержание правого Del thumb или левого
   Enter thumb на Corne: буквы любой половины нажимаются с Hyper противоположной руки):
-  `H J K L` фокус, буква роли (`T B P D F S E C 1 2 3`) — воркспейс, `S S` (двойной тап `S` под Hyper, tap dance в прошивке шлёт Hyper+F20) — раскладка воркспейса `S` (на встроенной клавиатуре Mac — `Hyper+Z`), `Tab` — прошлый
+  `H J K L` фокус, буква роли (`T B P D U S E C 1 2 3`) — воркспейс, `S S` (двойной тап `S` под Hyper, tap dance в прошивке шлёт Hyper+F20) — раскладка воркспейса `S` (на встроенной клавиатуре Mac — `Hyper+Z`), `Tab` — прошлый
   воркспейс, `V` `A` `G` — тайлы, аккордеон, плавающее (не `/` `,` `.`: macOS забирает ⌃⌥⇧⌘ с этими
   клавишами раньше AeroSpace, Karabiner-EventViewer их видит, а AeroSpace нет), `Enter` — нативный fullscreen macOS (отдельный Space, повторно — выход;
   `scripts/aerospace-native-fullscreen.sh` возвращает дерево и размеры окон; воркспейс `S` после выхода собирается заново `aerospace-layout-s.sh`: размеры Gmail и Calendar через Accessibility снять нельзя, они совпадают. Выход другим способом — Esc, ⌃⌘F, зелёная кнопка — раскладку не восстанавливает: тогда `Hyper+Z`), `=` — выровнять размеры.
@@ -44,13 +44,13 @@
   выключает по состоянию окна, залипшее расклеивает, плавающее окно после выхода остаётся
   плавающим, дерево воркспейса с вложенными колонками собирается заново, размеры окон запоминаются и возвращаются), `X` расклеить залипшее окно
   (`scripts/aerospace-unstick.sh`), `8` снять мерки (расположение и размеры окон воркспейса в фокусе, `scripts/aerospace-layout-save.sh`, файлы
-  в `~/.local/state/aerospace/layouts/`), буква воркспейса `T B P D E S C 1 2 3` — расставить его окна по меркам
+  в `~/.local/state/aerospace/layouts/`), буква воркспейса `T B P D E S C U 1 2 3` — расставить его окна по меркам
   (`scripts/aerospace-layout-apply.sh`; окна запоминаются по id, при смене набора окон снять заново; `S` собирает
-  `scripts/aerospace-layout-s.sh`, см. ниже; `F` занята fullscreen, поэтому воркспейс F не расставляется), `Q` закрыть текущее окно,
+  `scripts/aerospace-layout-s.sh`, см. ниже; `F` остаётся fullscreen), `Q` закрыть текущее окно,
   `Esc` перечитать конфиг). **Зазоры в fullscreen:** `fullscreen` сохраняет внешние зазоры (их размер задают `gaps.outer.*`); варианта без зазоров (`--no-outer-gaps`) нет, привязку убрали за ненадобностью.
 - **Слой Nav на Corne** шлёт ⌃←/→/↑/↓ (раньше Spaces, Mission Control, App Exposé). AeroSpace
   их перехватывает: Nav+`;` и Nav+`'` — прошлый и следующий воркспейс по кругу (порядок
-  алфавитный: `1 2 3 B C D E F P S T`), Nav+F — нативный fullscreen (как `Hyper+Enter`), Nav+G — плавающее ↔ тайл.
+  алфавитный: `1 2 3 B C D E P S T U`), Nav+F — нативный fullscreen (как `Hyper+Enter`), Nav+G — плавающее ↔ тайл.
   Побочный эффект: настоящие Ctrl+стрелки в приложениях не доходят. Чтобы AeroSpace вообще
   получал эти клавиши, четыре системных сочетания macOS (Move left / right a space, Mission
   Control, Application windows) отключены: `scripts/macos-spaces-shortcuts.sh off`, вернуть
