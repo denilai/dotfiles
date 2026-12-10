@@ -21,10 +21,10 @@
 ## Состояние конфига
 
 - **Воркспейсы по ролям:** `T` терминал и инструменты (Terminal, Orca, Fork, Docker Desktop,
-  Notes, TextEdit), `B` браузер (Chrome, OpenVPN Connect, Iru Self Service), `P` Personal
-  (VS Code, Vivaldi, Bitwarden, Lens), `D` Obsidian и чат-приложение, `C` вайбкодинг (свои проекты; буква C = coding, V занята раскладкой, окна переносятся вручную), `E` дом и развлечения (VLC, Photos,
+  Notes, TextEdit), `B` браузер (Chrome, Iru Self Service), `P` Personal
+  (VS Code, Vivaldi, Bitwarden — плавающий, Lens), `D` Obsidian, Granola, Excel, draw.io (плавающий) и чат-приложение, `C` вайбкодинг (свои проекты; буква C = coding, V занята раскладкой, окна переносятся вручную), `E` дом и развлечения (VLC, Photos,
   Home, iPhone Mirroring; буква E, потому что H занята фокусом влево), `F` системные
-  окна (Finder, System Settings, Activity Monitor; плавающие), `S` Slack, Calendar, Gmail,
+  окна и сервисные приложения (Finder, System Settings, Activity Monitor, OpenVPN Connect, 1Password, KeePassXC, Yubico Authenticator, balenaEtcher; плавающие), `S` Slack, Calendar, Gmail, Zoom (плавающий),
   Google Calendar, Google Meet (три последних — приложения Chrome со своими id); `1 2 3` для
   разового. Приложения попадают на свой воркспейс правилами `[[on-window-detected]]`
   в момент появления окна.
