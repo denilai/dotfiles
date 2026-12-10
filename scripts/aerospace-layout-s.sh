@@ -21,8 +21,13 @@ WS=S
 MAIL_ID='com.google.Chrome.app.fmgjjmmmlfnkbppncabfkddbjimcfncm'      # Gmail
 SLACK_ID='com.tinyspeck.slackmacgap'
 CAL_ID='com.google.Chrome.app.kjbdgfilnfhdoflbpgamdcdgpehopbep'
-CAL_W_PCT=${CAL_W_PCT:-31}    # ширина Calendar, % экрана (минимум окна Chrome-приложения 500 px)
-MAIL_H_PCT=${MAIL_H_PCT:-36}   # высота Mail, % высоты колонки (минимум окна Mail около 375 px)
+# Размеры сняты с руками выставленной раскладки на встроенном экране 1710x990 (12.2026 12:15 +04):
+# Calendar 518 px шириной (минимум окна Chrome-приложения 500 px), Mail 380 px высотой
+# (минимум окна Mail около 375 px), Slack получает остаток колонки (584 px). В процентах
+# размеры давали наезд Mail на Slack: они не учитывали отступы и упирались в минимум окна.
+CAL_W=${CAL_W:-518}
+MAIL_H=${MAIL_H:-380}
+GAP=${GAP:-8}                  # gaps.inner/outer из .aerospace.toml
 
 LOG="$HOME/Library/Logs/aerospace-layout-s.log"
 mkdir -p "$(dirname "$LOG")"
@@ -76,6 +81,7 @@ for w in "$mail" "$slack" "$cal"; do "$AS" move-node-to-workspace --window-id "$
 # размер экрана, на котором лежит воркспейс (не главного): индекс NSScreen из AeroSpace
 scr=$("$AS" list-windows --workspace "$WS" --app-bundle-id "$MAIL_ID" --format '%{monitor-appkit-nsscreen-screens-id}')
 read -r W H < <(osascript -l JavaScript -e "ObjC.import('Cocoa'); var f=\$.NSScreen.screens.objectAtIndex($scr-1).visibleFrame; Math.round(f.size.width)+' '+Math.round(f.size.height)")
-"$AS" resize --window-id "$cal"  width  "-$(( W / 2 - W * CAL_W_PCT / 100 ))"
-"$AS" resize --window-id "$mail" height "-$(( H / 2 * (50 - MAIL_H_PCT) / 50 ))"
+# после balance-sizes ряд делится пополам: Calendar = (W - 3*GAP) / 2, Mail = (H - 3*GAP) / 2
+"$AS" resize --window-id "$cal"  width  "$(( CAL_W - (W - 3 * GAP) / 2 ))"
+"$AS" resize --window-id "$mail" height "$(( MAIL_H - (H - 3 * GAP) / 2 ))"
 "$AS" focus --window-id "$slack"
