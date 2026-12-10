@@ -21,12 +21,12 @@ WS=S
 MAIL_ID='com.google.Chrome.app.fmgjjmmmlfnkbppncabfkddbjimcfncm'      # Gmail
 SLACK_ID='com.tinyspeck.slackmacgap'
 CAL_ID='com.google.Chrome.app.kjbdgfilnfhdoflbpgamdcdgpehopbep'
-# Размеры сняты с руками выставленной раскладки на встроенном экране 1710x990 (12.2026 12:15 +04):
-# Calendar 518 px шириной (минимум окна Chrome-приложения 500 px), Mail 380 px высотой
-# (минимум окна Mail около 375 px), Slack получает остаток колонки (584 px). В процентах
-# размеры давали наезд Mail на Slack: они не учитывали отступы и упирались в минимум окна.
+# Размеры сняты с руками выставленной раскладки на встроенном экране 1710x1000 после уменьшения Dock
+# (10.12.2026 13:45 +04): Calendar 518 px шириной (минимум окна Chrome-приложения 500 px), Mail
+# 384 px высотой (это минимум окна Mail), Slack получает остаток колонки (590 px; Calendar 982 px
+# высотой). В процентах размеры давали наезд Mail на Slack: они не учитывали отступы и упирались в минимум окна.
 CAL_W=${CAL_W:-518}
-MAIL_H=${MAIL_H:-380}
+MAIL_H=${MAIL_H:-384}
 GAP=${GAP:-8}                  # gaps.inner/outer из .aerospace.toml
 
 LOG="$HOME/Library/Logs/aerospace-layout-s.log"
