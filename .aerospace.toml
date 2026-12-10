@@ -129,16 +129,26 @@ gaps.outer.right =      8
     k = ['join-with up', 'mode main']
     l = ['join-with right', 'mode main']
     r = ['flatten-workspace-tree', 'mode main']
-    b = ['balance-sizes', 'mode main']
-    t = ['layout tiles horizontal vertical', 'mode main']
     v = ['layout tiles horizontal vertical', 'mode main']       # как Hyper+V
     a = ['layout accordion horizontal vertical', 'mode main']
     enter = ['fullscreen', 'mode main']                          # на весь воркспейс, зазоры сохраняются
     n = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-native-fullscreen.sh', 'mode main']  # нативный fullscreen macOS (отдельный Space): вкл/выкл по состоянию окна, залипшее расклеивает
     x = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-unstick.sh', 'mode main']  # расклеить окно, залипшее в macos_native_fullscreen
-    s = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-s.sh', 'mode main']  # раскладка воркспейса S: Mail, Slack, Calendar
     q = ['close', 'mode main']
     esc = ['reload-config', 'mode main']
+
+    # снять мерки и расставить окна воркспейса: Hyper+;, 8 — снять (воркспейс в фокусе), Hyper+;, буква воркспейса — расставить
+    8 = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-save.sh', 'mode main']
+    t = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh T', 'mode main']
+    b = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh B', 'mode main']
+    p = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh P', 'mode main']
+    d = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh D', 'mode main']
+    e = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh E', 'mode main']
+    s = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh S', 'mode main']
+    c = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh C', 'mode main']
+    1 = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh 1', 'mode main']
+    2 = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh 2', 'mode main']
+    3 = ['exec-and-forget $HOME/repos/personal/dotfiles/scripts/aerospace-layout-apply.sh 3', 'mode main']
 
 # Просмотрщик шпаргалок (по AeroSpace и по Corne): плавающее окно на текущем воркспейсе
 [[on-window-detected]]
