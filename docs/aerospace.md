@@ -56,8 +56,8 @@
   Control, Application windows) отключены: `scripts/macos-spaces-shortcuts.sh off`, вернуть
   `... on` (копия настроек в `~/.local/state/dotfiles/`). Пока они включены, macOS обрабатывает
   ⌃←/→/↑/↓ раньше AeroSpace, и привязки `ctrl-left/right/up/down` не срабатывают.
-- **Hyper на встроенной клавиатуре Mac:** правило Karabiner «Built-in keyboard: Cmd + §» — нажать ⌘+§ (клавиша слева от 1), затем любую клавишу: уйдёт Hyper+клавиша
-  (действует на одну клавишу, 3 с, Esc отменяет). Встроенная клавиатура должна быть включена в Karabiner (`devices` → `ignore: false`).
+- **Hyper на встроенной клавиатуре Mac:** правило Karabiner «Built-in keyboard: Cmd + §» — удерживать ⌘+§ (клавиша слева от 1): пока § зажата, Hyper действует на все клавиши, можно подряд
+  несколько действий. Короткий тап ⌘+§ даёт Hyper на одну следующую клавишу (3 с, Esc отменяет). Встроенная клавиатура должна быть включена в Karabiner (`devices` → `ignore: false`).
 - **Шпаргалка по F20:** привязка `f20` запускает `scripts/aerospace-cheatsheet.sh toggle`;
   F20 шлёт комбо двух крайних sticky Shift третьего ряда Corne; на встроенной клавиатуре Mac то же делает `Hyper+I`.
 - Зазоры 8 px, `start-at-login = true`, `auto-reload-config = true`.
